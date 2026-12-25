@@ -1,3 +1,23 @@
+      import os
+
+import spaces
+import gradio as gr
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+MODEL = os.getenv("MODEL_ID", "huihui-ai/Qwen2.5-7B-Instruct-abliterated-v2")
+tokenizer = AutoTokenizer.from_pretrained(MODEL)
+model = AutoModelForCausalLM.from_pretrained(
+    MODEL, dtype=torch.bfloat16, use_safetensors=True
+).eval().to("cuda")
+
+
+def conversation(message, history):
+    messages = [{"role": "system", "content": "Eres Ergo. Responde en español salvo que se te pida otro idioma. Sé directo y preciso."}]
+    for item in history[-12:]:
+        if item["role"] not in ("user", "assistant"):
+            continue
+        body = item["content"]
         if isinstance(body, list):
             body = "\n".join(part["text"] for part in body if part.get("type") == "text")
         if body:
@@ -35,3 +55,6 @@ demo = gr.ChatInterface(
 
 if __name__ == "__main__":
     demo.queue().launch()
+
+
+    

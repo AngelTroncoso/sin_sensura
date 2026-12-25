@@ -1,15 +1,3 @@
----
-title: Ergo Sin Sensura
-emoji: 📊
-colorFrom: indigo
-colorTo: blue
-sdk: gradio
-sdk_version: 6.34.0
-python_version: '3.12'
-app_file: app.py
-pinned: false
-license: mit
----
 
 [![Qwen2.5 7B Abliterated v2 · Dos burbujas de diálogo entrelazadas](assets/qwen.png)](https://huggingface.co/spaces/AngelGabrielTroncoso/ergo_sin_sensura)
 

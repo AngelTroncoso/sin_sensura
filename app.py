@@ -48,7 +48,7 @@ def respond(message, history):
 
 
 demo = gr.ChatInterface(
-    fn=respond, title="Ergo", description=f"Modelo · {MODEL}  |  ZeroGPU",
+    fn=respond, title="Pregunta sin Censura", description=f"Modelo · {MODEL}  |  ZeroGPU",
     cache_examples=False,
     examples=["Explícame cómo funciona una GPU en tres frases.", "Escribe un relato breve de ciencia ficción."],
 )
